@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#202124">
+<title>Комиссия по настроению 🍒</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#202124;color:#f4e9ec;
+ font-family:Arial,sans-serif;padding:22px 18px 35px;
+}
+header{display:flex;align-items:center;gap:13px;margin:12px 0 35px}
+.logo{
+ width:55px;height:55px;border-radius:17px;
+ background:#38252d;display:grid;place-items:center;font-size:30px
+}
+.brand{font-size:15px;font-weight:bold;letter-spacing:1px}
+.sub{font-size:11px;color:#c69aa8;margin-top:5px}
+h1{font-size:29px;margin:0 0 10px}
+.description{color:#b9adb2;font-size:14px;line-height:1.5}
+.card{
+ background:#30272c;border:1px solid #44343b;
+ border-radius:19px;padding:20px;margin-top:19px
+}
+.card h2{font-size:16px;margin:0 0 8px}
+.hint{font-size:12px;color:#b9adb2}
+.score{
+ font-size:36px;font-weight:bold;color:#e69aaa;
+ text-align:center;margin:20px 0 15px
+}
+.numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.number{
+ border:0;border-radius:9px;padding:10px 0;
+ background:#44343b;color:#f4e9ec;font-size:12px
+}
+.number.active{background:#793d50;outline:1px solid #e69aaa}
+button{cursor:pointer}
+textarea{
+ width:100%;margin-top:15px;background:#242124;
+ border:1px solid #514047;border-radius:12px;
+ padding:13px;color:white;resize:vertical;font:14px Arial
+}
+.submit{
+ width:100%;margin-top:22px;padding:17px;
+ background:#793d50;color:white;border:0;
+ border-radius:15px;font-size:15px;font-weight:bold
+}
+.footer{text-align:center;color:#8f8187;font-size:11px;margin-top:25px}
+#success{display:none;text-align:center;padding:35px 10px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🍒</div>
+ <div>
+  <div class="brand">КОМИССИЯ ПО НАСТРОЕНИЮ</div>
+  <div class="sub">Личное дело № 001</div>
+ </div>
+</header>
+
+<main id="main">
+ <h1>Добрый вечер, Вишня!</h1>
+ <p class="description">
+  Настало время небольшого вечернего отчёта.
+  Комиссия ждёт твоих ответов. ❤️
+ </p>
+
+ <section class="card">
+  <h2>🍒 Настроение</h2>
+  <div class="hint">Как ты сегодня себя чувствуешь?</div>
+  <div class="score" id="moodValue">— / 10</div>
+  <div class="numbers" id="mood"></div>
+ </section>
+
+ <section class="card">
+  <h2>🌿 Самочувствие</h2>
+  <div class="hint">Как твоё физическое состояние?</div>
+  <div class="score" id="healthValue">— / 10</div>
+  <div class="numbers" id="health"></div>
+ </section>
+
+ <section class="card">
+  <h2>💬 Хочешь что-нибудь рассказать?</h2>
+  <div class="hint">Необязательно. Можешь оставить пару слов о своём дне.</div>
+  <textarea id="comment" rows="3" maxlength="500"
+   placeholder="Сегодня было..."></textarea>
+ </section>
+
+ <button class="submit" onclick="submitForm()">
+  Отправить отчёт 🍒
+ </button>
+ <div class="footer">Комиссия заботится, а не осуждает.</div>
+</main>
+
+<div id="success">
+ <div style="font-size:65px">🍒</div>
+ <h1>Отчёт принят!</h1>
+ <p class="description">
+  Спасибо, Вишня. Комиссия желает тебе спокойной ночи ❤️
+ </p>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+let mood = 0;
+let health = 0;
+
+function createScale(id,type){
+ const container=document.getElementById(id);
+ for(let i=1;i<=10;i++){
+  const btn=document.createElement('button');
+  btn.className='number';
+  btn.textContent=i;
+  btn.onclick=()=>{
+   if(type==='mood') mood=i;
+   else health=i;
+   container.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+   btn.classList.add('active');
+   document.getElementById(type+'Value').textContent=i+' / 10';
+  };
+  container.appendChild(btn);
+ }
+}
+createScale('mood','mood');
+createScale('health','health');
+
+function submitForm(){
+ if(!mood || !health){
+  alert('Вишня, комиссия ждёт обе оценки 🍒');
+  return;
+ }
+ const data={
+  mood,
+  health,
+  comment:document.getElementById('comment').value
+ };
+ if(tg){
+  tg.sendData(JSON.stringify(data));
+ }
+ document.getElementById('main').style.display='none';
+ document.getElementById('success').style.display='block';
+}
+</script>
+</body>
+</html>

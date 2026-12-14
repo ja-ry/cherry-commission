@@ -7,53 +7,142 @@
 <meta name="theme-color" content="#202124">
 <title>Комиссия по настроению 🍒</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#202124;color:#f4e9ec;
- font-family:Arial,sans-serif;padding:22px 18px 35px;
+ margin:0;
+ background:#202124;
+ color:#f4e9ec;
+ font-family:Arial,sans-serif;
+ padding:20px 18px 35px;
+ min-height:100vh;
 }
-header{display:flex;align-items:center;gap:13px;margin:12px 0 35px}
+
+header{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin:8px 0 25px;
+}
+
 .logo{
- width:55px;height:55px;border-radius:17px;
- background:#38252d;display:grid;place-items:center;font-size:30px
+ width:55px;height:55px;
+ border-radius:17px;
+ background:#38252d;
+ display:grid;
+ place-items:center;
+ font-size:30px;
 }
-.brand{font-size:15px;font-weight:bold;letter-spacing:1px}
+
+.brand{font-size:13px;font-weight:bold;letter-spacing:1px}
 .sub{font-size:11px;color:#c69aa8;margin-top:5px}
-h1{font-size:29px;margin:0 0 10px}
-.description{color:#b9adb2;font-size:14px;line-height:1.5}
+
+.days{
+ text-align:center;
+ color:#bd929f;
+ font-size:11px;
+ margin-bottom:25px;
+}
+
+h1{font-size:28px;margin:0 0 10px}
+
+.description{
+ color:#b9adb2;
+ font-size:14px;
+ line-height:1.55;
+}
+
 .card{
- background:#30272c;border:1px solid #44343b;
- border-radius:19px;padding:20px;margin-top:19px
+ background:#30272c;
+ border:1px solid #44343b;
+ border-radius:19px;
+ padding:20px;
+ margin-top:17px;
 }
+
 .card h2{font-size:16px;margin:0 0 8px}
-.hint{font-size:12px;color:#b9adb2}
+
+.hint{
+ font-size:12px;
+ color:#b9adb2;
+ line-height:1.5;
+}
+
 .score{
- font-size:36px;font-weight:bold;color:#e69aaa;
- text-align:center;margin:20px 0 15px
+ font-size:34px;
+ font-weight:bold;
+ color:#e69aaa;
+ text-align:center;
+ margin:20px 0 15px;
 }
-.numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+
+.numbers{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:5px;
+}
+
 .number{
- border:0;border-radius:9px;padding:10px 0;
- background:#44343b;color:#f4e9ec;font-size:12px
+ border:0;
+ border-radius:9px;
+ padding:11px 0;
+ background:#44343b;
+ color:#f4e9ec;
+ font-size:12px;
 }
-.number.active{background:#793d50;outline:1px solid #e69aaa}
-button{cursor:pointer}
+
+.number.active{
+ background:#793d50;
+ outline:1px solid #e69aaa;
+}
+
 textarea{
- width:100%;margin-top:15px;background:#242124;
- border:1px solid #514047;border-radius:12px;
- padding:13px;color:white;resize:vertical;font:14px Arial
+ width:100%;
+ margin-top:15px;
+ background:#242124;
+ border:1px solid #514047;
+ border-radius:12px;
+ padding:13px;
+ color:white;
+ resize:vertical;
+ font:14px Arial;
+ outline:none;
 }
+
 .submit{
- width:100%;margin-top:22px;padding:17px;
- background:#793d50;color:white;border:0;
- border-radius:15px;font-size:15px;font-weight:bold
+ width:100%;
+ margin-top:22px;
+ padding:17px;
+ background:#793d50;
+ color:white;
+ border:0;
+ border-radius:15px;
+ font-size:15px;
+ font-weight:bold;
 }
-.footer{text-align:center;color:#8f8187;font-size:11px;margin-top:25px}
-#success{display:none;text-align:center;padding:35px 10px}
+
+.footer{
+ text-align:center;
+ color:#8f8187;
+ font-size:11px;
+ line-height:1.6;
+ margin-top:24px;
+}
+
+#success{
+ display:none;
+ text-align:center;
+ padding:45px 10px;
+}
+
+.cherry{font-size:65px;margin-bottom:15px}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">🍒</div>
  <div>
@@ -62,91 +151,146 @@ textarea{
  </div>
 </header>
 
+<div class="days" id="daysCounter"></div>
+
 <main id="main">
- <h1>Добрый вечер, Вишня!</h1>
- <p class="description">
-  Настало время небольшого вечернего отчёта.
-  Комиссия ждёт твоих ответов. ❤️
- </p>
 
- <section class="card">
-  <h2>🍒 Настроение</h2>
-  <div class="hint">Как ты сегодня себя чувствуешь?</div>
-  <div class="score" id="moodValue">— / 10</div>
-  <div class="numbers" id="mood"></div>
- </section>
+<h1>Добрый вечер, Вишня!</h1>
 
- <section class="card">
-  <h2>🌿 Самочувствие</h2>
-  <div class="hint">Как твоё физическое состояние?</div>
-  <div class="score" id="healthValue">— / 10</div>
-  <div class="numbers" id="health"></div>
- </section>
+<p class="description">
+ Настало время небольшого вечернего отчёта.
+ Комиссия ждёт твоих ответов. ❤️
+</p>
 
- <section class="card">
-  <h2>💬 Хочешь что-нибудь рассказать?</h2>
-  <div class="hint">Необязательно. Можешь оставить пару слов о своём дне.</div>
-  <textarea id="comment" rows="3" maxlength="500"
-   placeholder="Сегодня было..."></textarea>
- </section>
+<section class="card">
+ <h2>🍒 Настроение</h2>
+ <div class="hint">Как прошёл твой день эмоционально?</div>
+ <div class="score" id="moodValue">— / 10</div>
+ <div class="numbers" id="mood"></div>
+</section>
 
- <button class="submit" onclick="submitForm()">
-  Отправить отчёт 🍒
- </button>
- <div class="footer">Комиссия заботится, а не осуждает.</div>
+<section class="card">
+ <h2>🌿 Самочувствие</h2>
+ <div class="hint">Как ты сегодня себя чувствуешь физически?</div>
+ <div class="score" id="healthValue">— / 10</div>
+ <div class="numbers" id="health"></div>
+</section>
+
+<section class="card">
+ <h2>💌 Несколько слов о дне</h2>
+ <div class="hint">
+  Хочешь что-нибудь рассказать комиссии?
+  Это необязательно.
+ </div>
+ <textarea id="comment" rows="4" maxlength="500"
+ placeholder="Сегодня было..."></textarea>
+</section>
+
+<button class="submit" onclick="submitForm()">
+ Отправить отчёт 🍒
+</button>
+
+<div class="footer">
+ Комиссия заботится, а не осуждает.<br>
+ Заседание окончено. Хорошего вечера ❤️
+</div>
+
 </main>
 
 <div id="success">
- <div style="font-size:65px">🍒</div>
+ <div class="cherry">🍒</div>
  <h1>Отчёт принят!</h1>
  <p class="description">
-  Спасибо, Вишня. Комиссия желает тебе спокойной ночи ❤️
+  Спасибо, Вишня.<br>
+  Комиссия желает тебе спокойной ночи ❤️
  </p>
 </div>
 
 <script>
 const tg = window.Telegram?.WebApp;
+
 tg?.ready();
 tg?.expand();
 
+// Счётчик дней
+function updateDays(){
+ const start = new Date(2019,9,26);
+ const now = new Date();
+
+ const today = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate()
+ );
+
+ const days = Math.floor(
+  (today-start)/86400000
+ );
+
+ document.getElementById("daysCounter").textContent =
+  `Вместе уже ${days} дней · с 26.10.2019`;
+}
+
+updateDays();
+
+// Оценки
 let mood = 0;
 let health = 0;
 
 function createScale(id,type){
- const container=document.getElementById(id);
+ const container = document.getElementById(id);
+
  for(let i=1;i<=10;i++){
-  const btn=document.createElement('button');
-  btn.className='number';
-  btn.textContent=i;
-  btn.onclick=()=>{
-   if(type==='mood') mood=i;
+  const btn = document.createElement("button");
+
+  btn.className = "number";
+  btn.textContent = i;
+
+  btn.onclick = () => {
+   if(type==="mood") mood=i;
    else health=i;
-   container.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-   btn.classList.add('active');
-   document.getElementById(type+'Value').textContent=i+' / 10';
+
+   container.querySelectorAll("button")
+    .forEach(b=>b.classList.remove("active"));
+
+   btn.classList.add("active");
+
+   document.getElementById(type+"Value")
+    .textContent = i+" / 10";
   };
+
   container.appendChild(btn);
  }
 }
-createScale('mood','mood');
-createScale('health','health');
 
-function submitForm(){
+createScale("mood","mood");
+createScale("health","health");
+
+// Отправка
+window.submitForm = function(){
+
  if(!mood || !health){
-  alert('Вишня, комиссия ждёт обе оценки 🍒');
+  alert("Вишня, комиссия ждёт обе оценки 🍒");
   return;
  }
- const data={
-  mood,
-  health,
-  comment:document.getElementById('comment').value
+
+ const data = {
+  type:"daily_report",
+  mood:mood,
+  health:health,
+  comment:document.getElementById("comment").value,
+  date:new Date().toISOString(),
+  telegramId:tg?.initDataUnsafe?.user?.id || null
  };
- if(tg){
-  tg.sendData(JSON.stringify(data));
+
+ if(!tg){
+  alert("Открой приложение через Telegram.");
+  return;
  }
- document.getElementById('main').style.display='none';
- document.getElementById('success').style.display='block';
-}
+
+ tg.sendData(JSON.stringify(data));
+};
+
 </script>
 </body>
 </html>
